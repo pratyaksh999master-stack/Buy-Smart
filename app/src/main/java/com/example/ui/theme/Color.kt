@@ -1,5 +1,10 @@
 package com.example.ui.theme
 
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 // Light Palette - Crisp Fintech-Commerce & Smart Deal Radar
@@ -51,3 +56,61 @@ val SlateSurfaceVariantDark = Color(0xFF1E2A26)
 val SageOnSurfaceVariantDark = Color(0xFF9CAEA6)
 val PineOutlineDark = Color(0xFF2D3D37)
 val DeepOutlineVariantDark = Color(0xFF22302B)
+
+val BuySmartLightColorScheme: ColorScheme = lightColorScheme(
+    primary = EmeraldPrimary,
+    onPrimary = OnEmeraldPrimary,
+    primaryContainer = MintPrimaryContainer,
+    onPrimaryContainer = OnMintPrimaryContainer,
+    secondary = ElectricMintSecondary,
+    onSecondary = OnElectricMintSecondary,
+    secondaryContainer = MintSecondaryContainer,
+    onSecondaryContainer = OnMintSecondaryContainer,
+    tertiary = CoralTertiary,
+    onTertiary = OnCoralTertiary,
+    tertiaryContainer = CoralTertiaryContainer,
+    onTertiaryContainer = OnCoralTertiaryContainer,
+    background = AlabasterBackground,
+    onBackground = CharcoalOnBackground,
+    surface = CrispSurface,
+    onSurface = CharcoalOnSurface,
+    surfaceVariant = SageSurfaceVariant,
+    onSurfaceVariant = SlateOnSurfaceVariant,
+    outline = MistOutline,
+    outlineVariant = HairlineOutlineVariant
+)
+
+val BuySmartDarkColorScheme: ColorScheme = darkColorScheme(
+    primary = MintPrimaryDark,
+    onPrimary = OnMintPrimaryDark,
+    primaryContainer = ForestContainerDark,
+    onPrimaryContainer = OnForestContainerDark,
+    secondary = EmeraldSecondaryDark,
+    onSecondary = OnEmeraldSecondaryDark,
+    secondaryContainer = DeepMintContainerDark,
+    onSecondaryContainer = OnDeepMintContainerDark,
+    tertiary = AmberTertiaryDark,
+    onTertiary = OnAmberTertiaryDark,
+    tertiaryContainer = AmberContainerDark,
+    onTertiaryContainer = OnAmberContainerDark,
+    background = ObsidianBackgroundDark,
+    onBackground = AlabasterOnBackgroundDark,
+    surface = ElevatedCardDark,
+    onSurface = AlabasterOnSurfaceDark,
+    surfaceVariant = SlateSurfaceVariantDark,
+    onSurfaceVariant = SageOnSurfaceVariantDark,
+    outline = PineOutlineDark,
+    outlineVariant = DeepOutlineVariantDark
+)
+
+@Composable
+fun BuySmartTheme(
+    darkTheme: Boolean = true,
+    content: @Composable () -> Unit
+) {
+    val colorScheme = if (darkTheme) BuySmartDarkColorScheme else BuySmartLightColorScheme
+    MaterialTheme(
+        colorScheme = colorScheme,
+        content = content
+    )
+}
