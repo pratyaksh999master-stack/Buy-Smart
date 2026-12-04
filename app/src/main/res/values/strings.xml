@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Buy Smart</string>
+    <string name="tab_compare">Compare</string>
+    <string name="tab_watchlist">Watchlist</string>
+    <string name="tab_stores">My Apps</string>
+    <string name="search_placeholder">Search any item (e.g. Milk 1L, AirPods)</string>
+    <string name="zero_signup_badge">No Login • Lightweight</string>
+</resources>

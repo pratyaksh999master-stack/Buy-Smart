@@ -1,0 +1,6 @@
+{
+  "name": "Buy Smart",
+  "description": "Compare item prices across multiple stores in one lightweight app with zero signup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
