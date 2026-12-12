@@ -1,91 +1,40 @@
-package com.example.ui.theme
-
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = MintPrimaryDark,
-    onPrimary = OnMintPrimaryDark,
-    primaryContainer = ForestContainerDark,
-    onPrimaryContainer = OnForestContainerDark,
-    secondary = EmeraldSecondaryDark,
-    onSecondary = OnEmeraldSecondaryDark,
-    secondaryContainer = DeepMintContainerDark,
-    onSecondaryContainer = OnDeepMintContainerDark,
-    tertiary = AmberTertiaryDark,
-    onTertiary = OnAmberTertiaryDark,
-    tertiaryContainer = AmberContainerDark,
-    onTertiaryContainer = OnAmberContainerDark,
-    background = ObsidianBackgroundDark,
-    onBackground = AlabasterOnBackgroundDark,
-    surface = ElevatedCardDark,
-    onSurface = AlabasterOnSurfaceDark,
-    surfaceVariant = SlateSurfaceVariantDark,
-    onSurfaceVariant = SageOnSurfaceVariantDark,
-    outline = PineOutlineDark,
-    outlineVariant = DeepOutlineVariantDark
+private val BuySmartDarkColors = darkColorScheme(
+    primary = DealEmerald,
+    onPrimary = CanvasBlack,
+    primaryContainer = DealEmeraldSoft,
+    onPrimaryContainer = DealEmerald,
+    secondary = FairAmber,
+    onSecondary = CanvasBlack,
+    background = CanvasBlack,
+    onBackground = TextPrimary,
+    surface = SurfaceElevated,
+    onSurface = TextPrimary,
+    surfaceVariant = SurfaceHigh,
+    onSurfaceVariant = TextSecondary,
+    outline = BorderHairline,
+    error = InflatedCoral,
+    onError = CanvasBlack
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = EmeraldPrimary,
-    onPrimary = OnEmeraldPrimary,
-    primaryContainer = MintPrimaryContainer,
-    onPrimaryContainer = OnMintPrimaryContainer,
-    secondary = ElectricMintSecondary,
-    onSecondary = OnElectricMintSecondary,
-    secondaryContainer = MintSecondaryContainer,
-    onSecondaryContainer = OnMintSecondaryContainer,
-    tertiary = CoralTertiary,
-    onTertiary = OnCoralTertiary,
-    tertiaryContainer = CoralTertiaryContainer,
-    onTertiaryContainer = OnCoralTertiaryContainer,
-    background = AlabasterBackground,
-    onBackground = CharcoalOnBackground,
-    surface = CrispSurface,
-    onSurface = CharcoalOnSurface,
-    surfaceVariant = SageSurfaceVariant,
-    onSurfaceVariant = SlateOnSurfaceVariant,
-    outline = MistOutline,
-    outlineVariant = HairlineOutlineVariant
-)
-
-val AppShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
+private val BuySmartShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(22.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    large = RoundedCornerShape(24.dp)
 )
 
 @Composable
-fun PriceScoutTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun BuySmartTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        shapes = AppShapes,
+        colorScheme = BuySmartDarkColors,
+        typography = BuySmartTypography,
+        shapes = BuySmartShapes,
         content = content
     )
 }
